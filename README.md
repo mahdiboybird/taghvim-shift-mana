@@ -28,7 +28,3 @@ APK نسخهٔ دیباگ از بخش [Releases](../../releases) یا [Actions](
 ```
 
 در ویندوز از `gradlew.bat` استفاده کنید.
-
-## مجوز
-
-این پروژه بر پایهٔ [ELUQEN Taghvim Shift](https://github.com/eluqen/taghvim-shift) ساخته شده است.
