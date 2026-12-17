@@ -1,42 +1,34 @@
-# ELUQEN Taghvim Shift
+# تقویم شیفت مانا
 
-An Android calendar and work-record companion for people on rotating shifts. The current app interface is in Persian.
+نسخهٔ شخصی‌سازی‌شدهٔ تقویم شیفت با پشتیبانی تلگرام
 
-**Version:** 1.0.3 (build 4)
-**Application ID:** `com.eluqen.shiftcalendar`
-**Minimum Android version:** 6.0 (API 23)
+**توسعه‌دهنده:** مهدی کریمی  
+**تلگرام:** [@Mahdi_karimi_75](https://t.me/Mahdi_karimi_75)  
+**Application ID:** `com.mahdi.shiftcalendar`  
+**حداقل اندروید:** ۶.۰ (API 23)
 
-## Features
+## ویژگی‌ها
 
-- Persian calendar with Gregorian and Hijri date references and calendar events
-- Configurable rotating shift patterns and a four-team monthly view
-- Daily work records for shift swaps, leave, rest and overtime
-- Shift reminders, personal tasks, notes and home-screen widget
-- Local backup and restore, and calendar (ICS) export
+- تقویم فارسی با نمایش تاریخ میلادی و قمری
+- الگوهای شیفت چرخشی و نمای چهار تیمی
+- ثبت کارکرد روزانه برای جابجایی شیفت، مرخصی، استراحت و اضافه‌کاری
+- یادآور شیفت، وظایف شخصی، یادداشت‌ها و ویجت صفحه اصلی
+- پشتیبان‌گیری محلی و بازیابی، و خروجی تقویم (ICS)
 
-## Latest release
+## دانلود
 
-Version 1.0.3 improves monthly work-statistics readability and colors, and ensures personal-event sorting works on Android 6 and later without changing work-hour calculations.
+APK نسخهٔ دیباگ از بخش [Releases](../../releases) یا [Actions](../../actions) قابل دریافت است.
 
-Download the **Google Play edition APK** from the [GitHub Releases page](https://github.com/eluqen/taghvim-shift/releases/tag/1.0.3). The separate website edition is available from the official ELUQEN site.
+## ساخت
 
-## Official links
-
-- [Application overview](https://eluqen.com/apps/shift-calendar/)
-- [Website download](https://eluqen.com/fa/apps/shift-calendar/)
-- [Privacy policy](https://eluqen.com/apps/taghvim-shift/privacy-policy/)
-- [Support](mailto:dev@eluqen.com)
-
-This repository contains the source code for the **Google Play edition** of the Android application. Its APK uses Google Play for application updates. If you prefer to install and update the app directly from the ELUQEN website, use the website download above.
-
-## Build
-
-Prerequisites: JDK 17 and Android SDK Platform 36.
+پیش‌نیازها: JDK 17 و Android SDK Platform 36.
 
 ```sh
-./gradlew :app:assemblePlayDebug :app:testPlayDebugUnitTest
+./gradlew :app:assemblePlayDebug
 ```
 
-On Windows, use `gradlew.bat` instead of `./gradlew`.
+در ویندوز از `gradlew.bat` استفاده کنید.
 
-Release signing uses private signing credentials. Never commit keystores, passwords, locally generated build outputs or other secrets.
+## مجوز
+
+این پروژه بر پایهٔ [ELUQEN Taghvim Shift](https://github.com/eluqen/taghvim-shift) ساخته شده است.
