@@ -3,8 +3,6 @@ name: Build APK
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
 
 jobs:
   build:
@@ -20,29 +18,15 @@ jobs:
       
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          cmdline-tools-version: 9.0
-          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
       
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
       
-      - name: Build Debug APK with full output
-        run: |
-          echo "=== Gradle version ==="
-          ./gradlew --version
-          echo "=== Building APK ==="
-          ./gradlew assemblePlayDebug --stacktrace --info 2>&1 | tail -100
-      
-      - name: Find APK
-        run: |
-          echo "=== Searching for APK ==="
-          find app/build -name "*.apk" -type f
-          ls -lh app/build/outputs/apk/play/debug/ || true
+      - name: Build Debug APK
+        run: ./gradlew assemblePlayDebug --no-daemon
       
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: taghvim-shift-mana-debug
-          path: app/build/outputs/apk/play/debug/*.apk
-          if-no-files-found: warn
+          name: app-debug
+          path: app/build/outputs/apk/play/debug/app-play-debug.apk
