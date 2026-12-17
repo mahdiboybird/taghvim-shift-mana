@@ -11,7 +11,7 @@ import com.eluqen.shiftcalendar.update.AppUpdateManager;
 import com.eluqen.shiftcalendar.update.UpdateSource;
 
 public final class AboutActivity extends BaseActivity {
- private static final String GITHUB_URL="https://github.com/eluqen/taghvim-shift";
+ private static final String GITHUB_URL="https://github.com/mahdiboybird/taghvim-shift-mana";
  private int dp(int n){return Math.round(n*getResources().getDisplayMetrics().density);}
  private TextView label(String s,int sp,int color,boolean bold){
   TextView t=new TextView(this);t.setText(s);t.setTextSize(sp);t.setTextColor(color);t.setGravity(Gravity.RIGHT);
@@ -175,8 +175,8 @@ public final class AboutActivity extends BaseActivity {
   caption.setPadding(0,dp(6),0,dp(7));contact.addView(caption);
   link(contact,"وب‌سایت رسمی","eluqen.com","https://eluqen.com/",false);
   link(contact,"سیاست حفظ حریم خصوصی","اطلاعات حریم خصوصی تقویم شیفت","https://eluqen.com/apps/taghvim-shift/privacy-policy/",false);
-  link(contact,"GitHub پروژه","github.com/eluqen/taghvim-shift",GITHUB_URL,false);
-  link(contact,"ایمیل پشتیبانی","dev@eluqen.com","mailto:dev@eluqen.com?subject=ELUQEN%20Taghvim%20Shift%20Support",true);
+  link(contact,"GitHub پروژه","github.com/mahdiboybird/taghvim-shift-mana",GITHUB_URL,false);
+  link(contact,"ایمیل پشتیبانی","@Mahdi_karimi_75","mailto:@Mahdi_karimi_75?subject=ELUQEN%20Taghvim%20Shift%20Support",true);
   // Galaxy review entry remains visible in an ADB-installed QA build.
   // Eligibility is enforced only when opening the review, so the user sees
   // a clear Galaxy-installation explanation instead of a missing action.
@@ -201,7 +201,7 @@ public final class AboutActivity extends BaseActivity {
     storeCard.addView(apps,new LinearLayout.LayoutParams(-1,dp(58)));
    }
   }
-  TextView footer=label("© ELUQEN",13,Ui.MUTED,true);
+  TextView footer=label("© تقویم شیفت مانا — مهدی کریمی",13,Ui.MUTED,true);
   footer.setGravity(Gravity.CENTER);
   footer.setPadding(0,dp(18),0,dp(4));
   panel.addView(footer);

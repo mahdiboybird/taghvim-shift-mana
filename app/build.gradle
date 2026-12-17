@@ -16,11 +16,11 @@ def canSignRelease = signingSecret.exists() && signingStore.exists()
 def releasePassword = canSignRelease ? signingSecret.getText('UTF-8').trim() : null
 
 android {
-    namespace 'com.eluqen.shiftcalendar'
+    namespace 'com.mahdi.shiftcalendar'
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.eluqen.shiftcalendar'
+        applicationId 'com.mahdi.shiftcalendar'
         minSdk 23
         targetSdk 36
         versionCode 4
