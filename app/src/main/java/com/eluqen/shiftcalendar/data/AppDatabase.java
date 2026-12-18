@@ -59,6 +59,28 @@ public final class AppDatabase extends SQLiteOpenHelper {
         return instance;
     }
 
+    /** One-time personalization: keep only Mana (team D active) as requested. */
+    public void ensureManaOnlyDefault() {
+        android.content.SharedPreferences p = appContext.getSharedPreferences(StorageIdentity.GENERAL_PREFS, 0);
+        if (p.getBoolean("mana_only_default_v1", false)) return;
+        SQLiteDatabase db = getWritableDatabase();
+        db.beginTransaction();
+        try {
+            db.delete("shift_plans", null, null);
+            seedPresets(db);
+            db.execSQL("UPDATE shift_plans SET active=0");
+            db.execSQL("UPDATE shift_plans SET active=1 WHERE company='مانا' AND team='D'");
+            // if for any reason D not found, activate first
+            if (queryLong(db, "SELECT COUNT(*) FROM shift_plans WHERE active=1") == 0) {
+                db.execSQL("UPDATE shift_plans SET active=1 WHERE id=(SELECT MIN(id) FROM shift_plans)");
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+        p.edit().putBoolean("mana_only_default_v1", true).putBoolean("onboarding_complete", true).apply();
+    }
+
     private AppDatabase(Context context) {
         super(context, NAME, (SQLiteDatabase.CursorFactory) null, DB_VERSION);
         appContext = context.getApplicationContext();
@@ -91,19 +113,11 @@ public final class AppDatabase extends SQLiteOpenHelper {
     }
 
     private static void seedPresets(SQLiteDatabase sQLiteDatabase) {
-        addPlan(sQLiteDatabase, "پلی اکریل ایران", "A", 1398, VERSION, 5, "D,D,E,E,O,N,N,O", false);
-        addPlan(sQLiteDatabase, "پلی اکریل ایران", "B", 1398, VERSION, VERSION, "D,D,E,E,O,N,N,O", false);
-        addPlan(sQLiteDatabase, "پلی اکریل ایران", "C", 1398, VERSION, 7, "D,D,E,E,O,N,N,O", false);
-        addPlan(sQLiteDatabase, "پلی اکریل ایران", ShiftEngine.DAY, 1398, VERSION, 3, "D,D,E,E,O,N,N,O", false);
-        addPlan(sQLiteDatabase, "فولاد مبارکه", "A", 1398, VERSION, VERSION, "D,N,O,O", false);
-        addPlan(sQLiteDatabase, "فولاد مبارکه", "B", 1398, VERSION, 3, "D,N,O,O", false);
-        addPlan(sQLiteDatabase, "فولاد مبارکه", "C", 1398, VERSION, 4, "D,N,O,O", false);
-        addPlan(sQLiteDatabase, "فولاد مبارکه", ShiftEngine.DAY, 1398, VERSION, 2, "D,N,O,O", false);
-        addPlan(sQLiteDatabase, "ذوب آهن", "A", 1398, VERSION, VERSION, "D,D,E,E,O,N,N,O", false);
-        addPlan(sQLiteDatabase, "ذوب آهن", "B", 1398, VERSION, 3, "D,D,E,E,O,N,N,O", false);
-        addPlan(sQLiteDatabase, "ذوب آهن", "C", 1398, VERSION, 5, "D,D,E,E,O,N,N,O", false);
-        addPlan(sQLiteDatabase, "ذوب آهن", ShiftEngine.DAY, 1398, VERSION, 7, "D,D,E,E,O,N,N,O", false);
-        addPlan(sQLiteDatabase, "جنرال", "روزکار", 1398, VERSION, VERSION, "O,O,D,D,D,D,D", true);
+        // Default/personalized state: only Mana workplace (from provided backup).
+        addPlan(sQLiteDatabase, "مانا", "A", 1404, 9, 2, "D,D,D,E,E,E,N,N,N,O,O,O", false); // anchorJdn 2461374
+        addPlan(sQLiteDatabase, "مانا", "B", 1404, 8, 29, "D,D,D,E,E,E,N,N,N,O,O,O", false); // 2461371
+        addPlan(sQLiteDatabase, "مانا", "C", 1404, 8, 26, "D,D,D,E,E,E,N,N,N,O,O,O", false); // 2461368
+        addPlan(sQLiteDatabase, "مانا", "D", 1404, 8, 23, "D,D,D,E,E,E,N,N,N,O,O,O", true); // 2461365, active (team D)
     }
 
     private static long addPlan(SQLiteDatabase sQLiteDatabase, String str, String str2, int i, int i2, int i3, String str3, boolean z) {

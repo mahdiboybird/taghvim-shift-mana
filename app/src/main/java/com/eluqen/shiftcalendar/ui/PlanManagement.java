@@ -8,27 +8,16 @@ import java.lang.reflect.*;
 import java.util.*;
 
 public final class PlanManagement {
- private static final String INTERNAL_GENERAL="جنرال";
  private static final class Def {
   final String company,team,pattern; final int y,m,d;
   Def(String c,String t,int y,int m,int d,String p){company=c;team=t;this.y=y;this.m=m;this.d=d;pattern=p;}
  }
+ // Personalized factory/default: only "مانا" (matches provided backup).
  private static final Def[] FACTORY={
-  new Def("پلی اکریل ایران","A",1398,1,5,"D,D,E,E,O,N,N,O"),
-  new Def("پلی اکریل ایران","B",1398,1,1,"D,D,E,E,O,N,N,O"),
-  new Def("پلی اکریل ایران","C",1398,1,7,"D,D,E,E,O,N,N,O"),
-  new Def("پلی اکریل ایران","D",1398,1,3,"D,D,E,E,O,N,N,O"),
-  new Def("فولاد مبارکه","A",1398,1,1,"D,N,O,O"),
-  new Def("فولاد مبارکه","B",1398,1,3,"D,N,O,O"),
-  new Def("فولاد مبارکه","C",1398,1,4,"D,N,O,O"),
-  new Def("فولاد مبارکه","D",1398,1,2,"D,N,O,O"),
-  new Def("ذوب آهن","A",1398,1,1,"D,D,E,E,O,N,N,O"),
-  new Def("ذوب آهن","B",1398,1,3,"D,D,E,E,O,N,N,O"),
-  new Def("ذوب آهن","C",1398,1,5,"D,D,E,E,O,N,N,O"),
-  new Def("ذوب آهن","D",1398,1,7,"D,D,E,E,O,N,N,O"),
-  // Legacy internal day-worker fallback is part of the factory DB but is not a
-  // fourth preset company in the first-run chooser.
-  new Def(INTERNAL_GENERAL,"روزکار",1398,1,1,"O,O,D,D,D,D,D")
+  new Def("مانا","A",1404,9,2,"D,D,D,E,E,E,N,N,N,O,O,O"),
+  new Def("مانا","B",1404,8,29,"D,D,D,E,E,E,N,N,N,O,O,O"),
+  new Def("مانا","C",1404,8,26,"D,D,D,E,E,E,N,N,N,O,O,O"),
+  new Def("مانا","D",1404,8,23,"D,D,D,E,E,E,N,N,N,O,O,O")
  };
  private PlanManagement(){}
 
@@ -64,10 +53,7 @@ public final class PlanManagement {
  public static List<String> companies(Context c){
   LinkedHashSet<String> out=new LinkedHashSet<>();
   try{
-   for(Object p:plans(c)){
-    String company=str(p,"company");
-    if(!INTERNAL_GENERAL.equals(company))out.add(company);
-   }
+   for(Object p:plans(c)) out.add(str(p,"company"));
   }catch(Exception e){android.util.Log.e("ELUQEN_PLAN","Companies",e);}
   return new ArrayList<>(out);
  }

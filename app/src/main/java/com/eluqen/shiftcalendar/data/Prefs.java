@@ -89,7 +89,8 @@ public final class Prefs {
     }
 
     public static boolean onboardingComplete(Context context) {
-        return values(context).getBoolean(ONBOARDING, false);
+        // Personalized build: Mana plan is pre-seeded as active, so skip first-run.
+        return values(context).getBoolean(ONBOARDING, true);
     }
 
     public static void setOnboardingComplete(Context context, boolean z) {

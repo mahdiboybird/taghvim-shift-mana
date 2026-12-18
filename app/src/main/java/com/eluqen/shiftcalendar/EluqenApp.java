@@ -8,7 +8,16 @@ public final class EluqenApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-        StorageIdentity.migrateLegacyStorage(this);
+        try {
+            StorageIdentity.migrateLegacyStorage(this);
+        } catch (Throwable ignored) {
+            // Never crash app startup due to legacy migration issues.
+        }
+        try {
+            com.eluqen.shiftcalendar.data.AppDatabase.get(this).ensureManaOnlyDefault();
+        } catch (Throwable ignored) {
+            // Keep app launch resilient; DB will still be usable.
+        }
         AppTheme.apply(this);
     }
 }

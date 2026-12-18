@@ -12,7 +12,7 @@ import java.lang.reflect.*;
 import java.util.*;
 
 public final class FirstRunActivity extends Activity {
- private static final String[] PRESET_COMPANIES={"پلی اکریل ایران","فولاد مبارکه","ذوب آهن"};
+ private static final String[] PRESET_COMPANIES={"مانا"};
  private LinearLayout body;
  private int page=0;
 

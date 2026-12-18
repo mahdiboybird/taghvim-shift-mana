@@ -108,14 +108,47 @@ public final class StorageIdentity {
             throw new IllegalStateException(
                     "Could not create database directory");
         }
-        if (!legacy.renameTo(current)) {
-            throw new IllegalStateException(
-                    "Could not migrate ELUQEN database");
+        // Rename may fail across filesystems / on some devices; fall back to copy.
+        boolean moved = legacy.renameTo(current);
+        if (!moved) {
+            try {
+                copyFile(legacy, current);
+                moved = current.exists() && current.length() == legacy.length();
+                if (moved) {
+                    // best-effort cleanup of legacy main DB only after a good copy
+                    //noinspection ResultOfMethodCallIgnored
+                    legacy.delete();
+                }
+            } catch (Exception e) {
+                // leave legacy intact; runtime can still open current after a clean install
+                moved = false;
+            }
+        }
+        if (!moved && !current.exists()) {
+            // Non-fatal: better to start fresh than crash the whole app.
+            return;
         }
 
         migrateSidecar(legacy, current, "-wal");
         migrateSidecar(legacy, current, "-shm");
         migrateSidecar(legacy, current, "-journal");
+    }
+
+    private static void copyFile(File src, File dst) throws Exception {
+        java.io.FileInputStream in = new java.io.FileInputStream(src);
+        try {
+            java.io.FileOutputStream out = new java.io.FileOutputStream(dst);
+            try {
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+                out.getFD().sync();
+            } finally {
+                out.close();
+            }
+        } finally {
+            in.close();
+        }
     }
 
     private static void migrateSidecar(
